@@ -16,4 +16,18 @@ function multiply(a, b) {
   return a * b;
 }
 
-module.exports = { add, subtract, multiply };
+/**
+ * Divides the first number by the second.
+ * @param {number} a - The dividend.
+ * @param {number} b - The divisor. Must not be zero.
+ * @returns {number} The quotient of a divided by b.
+ * @throws {Error} If b is zero.
+ */
+function divide(a, b) {
+  if (b === 0) {
+    throw new Error('divide: cannot divide by zero');
+  }
+  return a / b;
+}
+
+module.exports = { add, subtract, multiply, divide };

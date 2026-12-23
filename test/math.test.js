@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { add, subtract, multiply } = require('../src/math');
+const { add, subtract, multiply, divide } = require('../src/math');
 
 test('add sums two numbers', () => {
   assert.strictEqual(add(2, 3), 5);
@@ -46,4 +46,31 @@ test('multiply throws a TypeError naming the second argument when it is not an i
       message: /second argument/,
     });
   }
+});
+
+test('divide returns the quotient of two numbers', () => {
+  assert.strictEqual(divide(12, 3), 4);
+});
+
+test('divide returns a negative quotient when one operand is negative', () => {
+  assert.strictEqual(divide(-12, 3), -4);
+  assert.strictEqual(divide(12, -3), -4);
+});
+
+test('divide returns a fractional quotient when the division is not exact', () => {
+  assert.strictEqual(divide(7, 2), 3.5);
+});
+
+test('divide throws an Error when the divisor is zero', () => {
+  assert.throws(() => divide(7, 0), {
+    name: 'Error',
+    message: /cannot divide by zero/,
+  });
+});
+
+test('divide throws an Error when the divisor is negative zero', () => {
+  assert.throws(() => divide(7, -0), {
+    name: 'Error',
+    message: /cannot divide by zero/,
+  });
 });
